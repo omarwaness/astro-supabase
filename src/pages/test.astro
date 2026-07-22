@@ -1,0 +1,19 @@
+---
+import { createServerClient } from "../lib/client";
+
+const supabase = createServerClient();
+const { data: instruments } = await supabase.from("instruments").select();
+---
+
+<html>
+  <head>
+    <title>Instruments</title>
+  </head>
+  <body>
+    <ul>
+      {instruments?.map((instrument) => (
+        <li>{instrument.name}</li>
+      ))}
+    </ul>
+  </body>
+</html>
